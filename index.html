@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Proje Kontrol Paneli</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f172a">
+  <style>
+    body{font-family:Arial, sans-serif; background:#0f172a; color:#f1f5f9; margin:0;}
+    header{padding:16px 20px; position:sticky; top:0; background:#0b1220; border-bottom:1px solid #1e293b;}
+    main{padding:20px; max-width:1000px; margin:0 auto;}
+    h1{font-size:20px; margin:0;}
+    h2{font-size:18px; margin-top:24px; margin-bottom:12px; color:#93c5fd;}
+    .btn{display:block; margin:8px 0; padding:12px; background:#1e293b; color:#f1f5f9; text-decoration:none; border-radius:8px;}
+    .btn:hover{background:#334155;}
+    .section{margin-bottom:24px;}
+    .pdf-box{margin-top:10px; border:1px solid #334155; border-radius:8px; overflow:hidden;}
+    .pdf-title{background:#1e293b; padding:8px; font-size:14px;}
+    footer{margin:30px 0; font-size:12px; opacity:.7; text-align:center;}
+    .install-hint{background:#1e293b; border:1px dashed #334155; padding:10px; border-radius:8px; margin:10px 0; font-size:13px;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📂 Proje Kontrol Paneli</h1>
+  </header>
+  <main>
+    <div class="section install-hint" id="installHint" style="display:none">
+      Bu paneli ana ekrana ekleyip uygulama gibi kullanabilirsiniz. Android: ⋮ menü → <b>Ana ekrana ekle</b>. iPhone: Paylaş → <b>Ana Ekrana Ekle</b>.
+    </div>
+
+    <div class="section">
+      <h2>Network</h2>
+      <a class="btn" href="https://controller.example.com" target="_blank">vSZ Controller</a>
+      <a class="btn" href="https://example.com/config.pdf" target="_blank">Switch Config PDF</a>
+      <a class="btn" href="https://example.com/fluke.xlsx" target="_blank">Fluke Rapor Şablonu</a>
+    </div>
+
+    <div class="section">
+      <h2>Yangın Algılama</h2>
+      <a class="btn" href="https://example.com/flexes7.pdf" target="_blank">FlexES-7 Manual</a>
+    </div>
+
+    <div class="section">
+      <h2>Acil Anons</h2>
+      <a class="btn" href="https://docs.google.com" target="_blank">Anons Planı</a>
+    </div>
+
+    <div class="section">
+      <h2>PDF Görüntüleme</h2>
+
+      <div class="pdf-box">
+        <div class="pdf-title">Proje Raporu</div>
+        <embed src="dosyalar/rapor1.pdf" type="application/pdf" width="100%" height="420px" />
+      </div>
+
+      <div class="pdf-box">
+        <div class="pdf-title">Yangın Planı</div>
+        <embed src="dosyalar/rapor2.pdf" type="application/pdf" width="100%" height="420px" />
+      </div>
+    </div>
+
+    <footer>GitHub Pages için hazırlandı. Link ve PDF yollarını düzenlemek için <b>index.html</b> ve <b>dosyalar/</b> klasörünü güncelleyin.</footer>
+  </main>
+
+  <script>
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installHint').style.display = 'block';
+    });
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(console.error);
+    }
+  </script>
+</body>
+</html>
